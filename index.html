@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Smart Attendance System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="logo-container">
+        <div class="logo-icon">
+          <i class="ri-fingerprint-line"></i>
+        </div>
+        <div class="logo-text">
+          <h2>Attend<span class="highlight">AI</span></h2>
+          <p>Smart College System</p>
+        </div>
+      </div>
+      
+      <nav class="side-nav">
+        <ul>
+          <li class="active"><a href="#"><i class="ri-dashboard-line"></i> <span>Dashboard</span></a></li>
+          <li><a href="#"><i class="ri-live-line"></i> <span>Live Sessions</span> <span class="badge">3</span></a></li>
+          <li><a href="#"><i class="ri-file-chart-line"></i> <span>Reports</span></a></li>
+          <li><a href="#"><i class="ri-group-line"></i> <span>Students</span></a></li>
+          <li><a href="#"><i class="ri-radar-line"></i> <span>AI Insights</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <ul>
+          <li><a href="#"><i class="ri-settings-4-line"></i> <span>Settings</span></a></li>
+          <li><a href="#"><i class="ri-logout-box-r-line"></i> <span>Logout</span></a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="search-bar">
+          <i class="ri-search-line"></i>
+          <input type="text" placeholder="Search student, class, or faculty...">
+        </div>
+        
+        <div class="topbar-actions">
+          <button class="icon-btn ai-toggle" title="Toggle AI Assist">
+            <i class="ri-robot-2-line"></i>
+          </button>
+          <button class="icon-btn has-notification">
+            <i class="ri-notification-3-line"></i>
+          </button>
+          <div class="user-profile">
+            <img src="https://ui-avatars.com/api/?name=Admin+User&background=0D8ABC&color=fff&rounded=true" alt="Admin Profile">
+            <div class="user-details">
+              <span class="user-name">Dr. A. Sharma</span>
+              <span class="user-role">System Admin</span>
+            </div>
+            <i class="ri-arrow-down-s-line px-1"></i>
+          </div>
+        </div>
+      </header>
+
+      <!-- Dashboard View -->
+      <div class="dashboard-content">
+        
+        <div class="page-header">
+          <div>
+            <h1>Overview</h1>
+            <p>Real-time AI surveillance and attendance tracking metrics.</p>
+          </div>
+          <div class="date-picker">
+            <i class="ri-calendar-line"></i>
+            <span>Today, 10 Mar 2026</span>
+          </div>
+        </div>
+
+        <!-- KPIs -->
+        <div class="kpi-grid">
+          <div class="kpi-card glowing-blue">
+            <div class="kpi-icon"><i class="ri-group-fill"></i></div>
+            <div class="kpi-info">
+              <h3>Total Students</h3>
+              <div class="kpi-value">
+                <h2>4,250</h2>
+              </div>
+            </div>
+          </div>
+          
+          <div class="kpi-card glowing-green">
+            <div class="kpi-icon"><i class="ri-checkbox-circle-fill"></i></div>
+            <div class="kpi-info">
+              <h3>Present Today</h3>
+              <div class="kpi-value">
+                <h2>3,892</h2>
+                <span class="trend up"><i class="ri-arrow-up-line"></i> 91.5%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="kpi-card glowing-orange">
+            <div class="kpi-icon"><i class="ri-close-circle-fill"></i></div>
+            <div class="kpi-info">
+              <h3>Absent Today</h3>
+              <div class="kpi-value">
+                <h2>358</h2>
+                <span class="trend down"><i class="ri-arrow-down-line"></i> 8.5%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="kpi-card glowing-red">
+            <div class="kpi-icon"><i class="ri-shield-user-fill"></i></div>
+            <div class="kpi-info">
+              <h3>AI Suspicious Flags</h3>
+              <div class="kpi-value">
+                <h2>14</h2>
+                <span class="trend danger">Proxy Detected</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <!-- Main Chart -->
+          <div class="chart-section glass-panel">
+            <div class="panel-header">
+              <h2>Weekly Attendance Trend</h2>
+              <div class="panel-actions">
+                <button class="outline-btn">Export</button>
+              </div>
+            </div>
+            <div class="chart-container" id="attendanceChartContainer">
+              <!-- JS injected mock bars -->
+            </div>
+          </div>
+
+          <!-- AI Insights Section -->
+          <div class="insights-section glass-panel">
+            <div class="panel-header">
+              <h2>AI Security Insights</h2>
+              <i class="ri-shield-star-line ai-icon"></i>
+            </div>
+            <div class="insights-list">
+              <div class="insight-item danger">
+                <div class="indicator"></div>
+                <div class="insight-content">
+                  <h4>Facial Mismatch in Room CS-301</h4>
+                  <p>System flagged two students attempting proxy sign-in.</p>
+                  <span class="time">2 mins ago</span>
+                </div>
+              </div>
+              <div class="insight-item warning">
+                <div class="indicator"></div>
+                <div class="insight-content">
+                  <h4>Late Arrivals Spike</h4>
+                  <p>15% unusual spike in late entries for MECH-102.</p>
+                  <span class="time">45 mins ago</span>
+                </div>
+              </div>
+              <div class="insight-item success">
+                <div class="indicator"></div>
+                <div class="insight-content">
+                  <h4>All Systems Optimal</h4>
+                  <p>Camera feeds and biometric scanners are online.</p>
+                  <span class="time">1 hr ago</span>
+                </div>
+              </div>
+            </div>
+            <button class="full-width-btn">View All Logs</button>
+          </div>
+
+          <!-- Live Classes Table -->
+          <div class="table-section glass-panel full-span">
+            <div class="panel-header">
+              <h2>Live Classes Monitoring</h2>
+              <button class="text-btn">View All</button>
+            </div>
+            <div class="table-responsive">
+              <table class="live-table">
+                <thead>
+                  <tr>
+                    <th>Room</th>
+                    <th>Subject</th>
+                    <th>Instructor</th>
+                    <th>Attendance</th>
+                    <th>AI Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>CS-301</td>
+                    <td>Data Structures</td>
+                    <td>Prof. R. Kumar</td>
+                    <td>
+                      <div class="progress-bar">
+                        <div class="progress fill-green" style="width: 85%;"></div>
+                        <span>55/65</span>
+                      </div>
+                    </td>
+                    <td><span class="status badge-warning"><i class="ri-loader-line spin"></i> Verifying...</span></td>
+                    <td><button class="action-btn"><i class="ri-eye-line"></i></button></td>
+                  </tr>
+                  <tr>
+                    <td>EC-204</td>
+                    <td>Signals & Systems</td>
+                    <td>Dr. S. Nair</td>
+                    <td>
+                      <div class="progress-bar">
+                        <div class="progress fill-green" style="width: 95%;"></div>
+                        <span>42/44</span>
+                      </div>
+                    </td>
+                    <td><span class="status badge-success"><i class="ri-check-line"></i> Secure</span></td>
+                    <td><button class="action-btn"><i class="ri-eye-line"></i></button></td>
+                  </tr>
+                  <tr>
+                    <td>MECH-101</td>
+                    <td>Thermodynamics</td>
+                    <td>Prof. M. Singh</td>
+                    <td>
+                      <div class="progress-bar">
+                        <div class="progress fill-orange" style="width: 60%;"></div>
+                        <span>34/56</span>
+                      </div>
+                    </td>
+                    <td><span class="status badge-danger"><i class="ri-alert-line pulse"></i> 3 Alerts</span></td>
+                    <td><button class="action-btn"><i class="ri-eye-line"></i></button></td>
+                  </tr>
+                  <tr>
+                    <td>LAB-A</td>
+                    <td>Programming Lab</td>
+                    <td>TA - V. Sharma</td>
+                    <td>
+                      <div class="progress-bar">
+                        <div class="progress fill-green" style="width: 100%;"></div>
+                        <span>30/30</span>
+                      </div>
+                    </td>
+                    <td><span class="status badge-success"><i class="ri-check-line"></i> Secure</span></td>
+                    <td><button class="action-btn"><i class="ri-eye-line"></i></button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+  
+  <script src="script.js"></script>
+</body>
+</html>
